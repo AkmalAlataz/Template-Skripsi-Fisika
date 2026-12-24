@@ -36,6 +36,7 @@
 
 \usepackage{amsmath,amssymb} % Persamaan, aligned, matriks, dan simbol matematika.
 \usepackage{booktabs}        % Garis tabel dengan kualitas tipografi yang baik.
+\usepackage{subcaption}      % Subgambar pada lingkungan figure.
 \usepackage[hidelinks]{hyperref} % Tautan dan referensi silang pada PDF.
 
 % ---------------------------------------------------------------------
@@ -230,12 +231,12 @@ menyalin ringkasan setiap sumber. Tunjukkan hubungan literatur tersebut
 dengan masalah penelitian yang dikaji.
 
 % ---------------------------------------------------------------------
-% BAB III. DASAR TEORI
+% BAB III. LANDASAN TEORI
 % ---------------------------------------------------------------------
-\chapter{DASAR TEORI}
+\chapter{LANDASAN TEORI}
 
 % Dasar teori menyajikan konsep, prinsip, dan persamaan yang digunakan.
-\section{Dasar Teori}
+\section{Landasan Teori}
 Uraikan konsep dan teori yang diperlukan untuk memahami serta menyelesaikan
 permasalahan penelitian. Definisikan besaran, simbol, asumsi, dan notasi
 secara konsisten. Sertakan penurunan persamaan apabila diperlukan untuk
@@ -387,18 +388,15 @@ Persamaan~\eqref{eq:energi} menunjukkan ...
 Simpan gambar pada folder \texttt{figure/} di dalam direktori proyek.
 Gunakan nama file sederhana dan panggil gambar melalui path relatif.
 Class template telah memuat paket \texttt{graphicx}.
+Pada contoh di bawah, terdapat bagian kode \verb|\includegraphics| \verb|[width=0.4\textwidth]| \verb|figures/contoh.jpg|, angka 0.4 mengatur lebar gambar sebesar 40\% lebar teks dan ganti \verb|contoh.jpg| dengan nama file gambar yang sesuai.
+Pastikan kamu telah menaruh file gambar di folder \texttt{figures/} sebelum mengkompilasi dokumen.
 
 Contoh berikut menampilkan gambar apabila file contoh tersedia. Jika belum,
 template menampilkan kotak pengganti sehingga dokumen tetap dapat dikompilasi.
 
 \begin{figure}[htbp]
     \centering
-    \IfFileExists{figure/contoh-gambar.png}{%
-        \includegraphics[width=0.70\textwidth]{figure/contoh-gambar.png}%
-    }{%
-        \fbox{\parbox[c][35mm][c]{0.70\textwidth}{\centering
-        Contoh gambar belum tersedia}}%
-    }
+    \includegraphics[width=0.4\textwidth]{figures/contoh.jpg}
     \caption{Contoh penyisipan gambar.}
     \label{fig:contoh-gambar}
 \end{figure}
@@ -406,15 +404,69 @@ template menampilkan kotak pengganti sehingga dokumen tetap dapat dikompilasi.
 Rujuk gambar di dalam paragraf menggunakan perintah \verb|\ref|, seperti
 Gambar~\ref{fig:contoh-gambar}. Jangan menuliskan nomor gambar secara manual.
 
-Contoh kode untuk gambar lain:
-\begin{verbatim}
+Gambar jugda dapat disusun dalam subgambar menggunakan paket \texttt{subcaption}. Contoh:
+
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{figure/nama-gambar.png}
-    \caption{Keterangan gambar.}
-    \label{fig:nama-gambar}
+    \begin{subfigure}[b]{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/contoh.jpg}
+        \caption{Gambar pertama.}
+        \label{fig:mendatar-a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/contoh.jpg}
+        \caption{Gambar kedua.}
+        \label{fig:mendatar-b}
+    \end{subfigure}
+    \caption{Contoh dua subfigure mendatar.}
+    \label{fig:dua-mendatar}
 \end{figure}
-\end{verbatim}
+
+\begin{figure}[htbp]
+    \centering
+    % Baris pertama
+    \begin{subfigure}[b]{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/contoh.jpg}
+        \caption{Gambar pertama.}
+        \label{fig:persegi-a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/contoh.jpg}
+        \caption{Gambar kedua.}
+        \label{fig:persegi-b}
+    \end{subfigure}
+    % jarak vertikal antar baris
+    \vspace{0.5cm}
+    % Baris kedua
+    \begin{subfigure}[b]{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/contoh.jpg}
+        \caption{Gambar ketiga.}
+        \label{fig:persegi-c}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.4\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/contoh.jpg}
+        \caption{Gambar keempat.}
+        \label{fig:persegi-d}
+    \end{subfigure}
+
+    \caption{Contoh empat subfigure dengan susunan 2 × 2.}
+    \label{fig:empat-persegi}
+\end{figure}
+
+Gambar~\ref{fig:dua-mendatar} menunjukkan
+dua gambar yang disusun secara mendatar.
+
+Gambar~\ref{fig:empat-persegi} menunjukkan
+empat gambar yang disusun dalam dua baris dan dua kolom.
 
 \section{Membuat Tabel}
 Gunakan lingkungan \texttt{table} untuk memberi keterangan dan nomor tabel,
@@ -480,6 +532,8 @@ bagian akhir dokumen:
 
 Jangan menuliskan ekstensi \texttt{.bib} pada argumen \verb|\bibliography|.
 Pastikan proses kompilasi menjalankan BibTeX ketika terdapat perubahan sitasi.
+
+Sebagai contoh, \citet{fauzi2021gas} menyatakan ... dan \citep{fauzi2021gas}.
 
 \section{Referensi Silang}
 Gunakan \verb|\label| untuk memberi penanda pada bab, subbab, gambar, tabel,
